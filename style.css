@@ -1,0 +1,264 @@
+/* ======== CONFIGURACIÓN GENERAL ======== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: #f4f4f4; /* Claro por defecto */
+    color: #1a1a1a;
+    display: flex;
+    transition: 0.3s ease;
+}
+
+/* MODO OSCURO */
+body:not(.light-mode) {
+    background: #0d0d0d;
+    color: #ffffff;
+}
+
+/* ======== SIDEBAR ======== */
+.sidebar {
+    width: 230px;
+    background: #ffffff;
+    padding: 20px;
+    border-right: 2px solid #ddd;
+    height: 100vh;
+    position: fixed;
+    transition: 0.3s ease;
+}
+
+body:not(.light-mode) .sidebar {
+    background: #111;
+    border-right-color: #222;
+}
+
+.sidebar h2 {
+    color: #5a4bff;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar li {
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.sidebar li:hover,
+.sidebar .active {
+    background: #5a4bff;
+    color: #fff;
+}
+
+/* ======== MAIN CONTENT ======== */
+.main-content {
+    margin-left: 250px;
+    padding: 35px;
+    width: calc(100% - 250px);
+}
+
+/* ======== ENCABEZADO ======== */
+header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+header p {
+    margin-top: 5px;
+    color: #555;
+}
+
+body:not(.light-mode) header p {
+    color: #aaa;
+}
+
+/* ======== TARJETA DE ESTADO PREMIUM ======== */
+.estado-banner {
+    margin-top: 25px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    border-radius: 14px;
+    color: white;
+    background: #30c56f; /* Verde por defecto */
+    box-shadow: 0 0 10px rgba(0,0,0,0.15);
+    transition: 0.3s ease;
+}
+
+.estado-icono {
+    font-size: 50px;
+    margin-right: 20px;
+}
+
+.estado-info h2 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.estado-info p {
+    margin: 3px 0 0 0;
+    font-size: 16px;
+}
+
+/* ======== TARJETAS ======== */
+.grid-cards {
+    margin-top: 35px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 0 12px rgba(90, 75, 255, 0.15);
+    transition: 0.3s;
+}
+
+body:not(.light-mode) .card {
+    background: #151515;
+    box-shadow: 0 0 12px rgba(90, 75, 255, 0.25);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 18px rgba(90, 75, 255, 0.4);
+}
+
+.card-header {
+    font-size: 18px;
+    color: #5a4bff;
+    font-weight: 600;
+}
+
+body:not(.light-mode) .card-header {
+    color: #8da0ff;
+}
+
+.card-value {
+    font-size: 38px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* ======== GRÁFICOS ======== */
+.graficos {
+    margin-top: 50px;
+}
+
+.graficos h2 {
+    margin: 40px 0 10px 0;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+canvas {
+    width: 100%;
+    max-width: 900px;
+    height: 350px;
+    background: transparent;
+    border-radius: 12px;
+}
+
+/* ======== CAMBIO DE TEMA ======== */
+.theme-toggle {
+    position: fixed;
+    top: 15px;
+    right: 30px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 2000;
+}
+
+.switch {
+    position: relative;
+    width: 55px;
+    height: 26px;
+}
+
+.switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: #777;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.slider:before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 3px;
+    top: 3px;
+    border-radius: 50%;
+    background: white;
+    transition: 0.3s;
+}
+
+input:checked + .slider {
+    background: #5a4bff;
+}
+
+input:checked + .slider:before {
+    transform: translateX(28px);
+}
+
+/* ======== SECCIONES ======== */
+.section {
+    display: none;
+}
+
+.active-section {
+    display: block;
+}
+
+/* ======== FOOTER ======== */
+footer {
+    margin-top: 50px;
+    text-align: center;
+    color: #666;
+}
+
+body:not(.light-mode) footer {
+    color: #aaa;
+}
+
+/* ============================
+   SECCIÓN DE GRÁFICOS
+   ============================ */
+
+   .graficos {
+    margin-top: 30px;
+    padding: 25px;
+    background: var(--card-bg);
+    border-radius: 18px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.graficos h2 {
+    margin: 25px 0 15px;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.graficos canvas {
+    background: white;
+    border-radius: 16px;
+    padding: 10px;
+    margin-bottom: 50px;
+}
