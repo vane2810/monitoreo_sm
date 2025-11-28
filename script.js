@@ -76,7 +76,7 @@ onValue(refMonitoreo, (snapshot) => {
 
         if (ultimoEstado !== "critico") {
             enviarAlertaTelegram(
-                `🚨 *ALERTA CRÍTICA*\nEl nivel del agua ha alcanzado *${nivel} cm*. Existe riesgo de *inundación*.\n\n🔗 Ver monitoreo:\nhttps://monitoreolluviassm.vercel.app/`
+                `🚨 *ALERTA CRÍTICA*\nEl nivel del agua ha alcanzado *${nivel} cm*. Existe riesgo de *inundación*.\n\n🔗 Ver monitoreo:\nhttps://lluviassm.vercel.app/`
             );
             ultimoEstado = "critico";
         }
@@ -90,7 +90,7 @@ onValue(refMonitoreo, (snapshot) => {
 
         if (ultimoEstado !== "precaucion") {
             enviarAlertaTelegram(
-                `⚠️ *PRECAUCIÓN*\nEl nivel del agua alcanzó *${nivel} cm*. Se recomienda vigilancia continua.\n\n🔗 Ver monitoreo:\nhttps://monitoreolluviassm.vercel.app/`
+                `⚠️ *PRECAUCIÓN*\nEl nivel del agua alcanzó *${nivel} cm*. Se recomienda vigilancia continua.\n\n🔗 Ver monitoreo:\nhttps://lluviassm.vercel.app/`
             );
             ultimoEstado = "precaucion";
         }
@@ -104,7 +104,7 @@ onValue(refMonitoreo, (snapshot) => {
 
         if (ultimoEstado !== "normal") {
             enviarAlertaTelegram(
-                `☑️ *Nivel Normal*\nEl agua volvió a niveles seguros (*${nivel} cm*).\n\n🔗 Ver monitoreo:\nhttps://monitoreolluviassm.vercel.app/`
+                `☑️ *Nivel Normal*\nEl agua volvió a niveles seguros (*${nivel} cm*).\n\n🔗 Ver monitoreo:\nhttps://lluviassm.vercel.app/`
             );
             ultimoEstado = "normal";
         }
