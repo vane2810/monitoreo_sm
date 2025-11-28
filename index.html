@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel de Monitoreo de Lluvias</title>
 
-    <!-- Fuente Poppins -->
+    <!-- Fuente -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
+    <!-- Estilos -->
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -28,16 +30,17 @@
         <h2>🌧️ Monitoreo SM</h2>
         <ul>
             <li class="active" data-section="dashboard">Dashboard</li>
-            <li data-section="reportes">Reportes</li>
             <li data-section="emergencias">Emergencias</li>
-            <li data-section="acerca">Acerca del sistema</li>
+            <li data-section="acerca">Acerca del Sistema</li>
         </ul>
     </aside>
 
-    <!-- CONTENIDO PRINCIPAL -->
+    <!-- CONTENIDO GENERAL (SPA) -->
     <main class="main-content">
 
-        <!-- DASHBOARD -->
+        <!-- ============================
+             DASHBOARD
+        ============================= -->
         <section id="dashboard" class="section active-section">
 
             <header>
@@ -45,7 +48,7 @@
                 <p>Datos en tiempo real • Ciudad de San Miguel</p>
             </header>
 
-            <!-- TARJETA ESPECIAL DEL ESTADO -->
+            <!-- TARJETA PRINCIPAL -->
             <div class="estado-banner" id="estadoBanner">
                 <div class="estado-icono" id="estadoIcono">✔</div>
                 <div class="estado-info">
@@ -77,70 +80,218 @@
 
             </section>
 
-            <!-- GRÁFICOS -->
+            <!-- GRÁFICAS -->
             <section class="graficos">
                 <h2>Evolución del nivel del agua</h2>
+                <p class="subtitulo-grafica">Mostrando los últimos 10 registros en tiempo real</p>
                 <canvas id="graficoNivel"></canvas>
 
                 <h2>Evolución de la humedad</h2>
+                <p class="subtitulo-grafica">Mostrando los últimos 10 registros en tiempo real</p>
                 <canvas id="graficoHumedad"></canvas>
 
                 <h2>Evolución de la temperatura</h2>
+                <p class="subtitulo-grafica">Mostrando los últimos 10 registros en tiempo real</p>
                 <canvas id="graficoTemp"></canvas>
             </section>
         </section>
 
-        <!-- REPORTES -->
-        <section id="reportes" class="section">
-            <h1>Reportes del Sistema</h1>
-            <p>Pendiente de agregar tablas, historial y exportación.</p>
-        </section>
-
-        <!-- EMERGENCIAS -->
+        <!-- ============================
+             EMERGENCIAS
+        ============================= -->
         <section id="emergencias" class="section">
+
             <h1>Emergencias y Recomendaciones</h1>
-            <p>Este contenido se agregará en emergencias.html</p>
+            <p>Información útil para actuar de forma segura durante lluvias o inundaciones.</p>
+
+            <!-- Estado actual -->
+            <div class="alerta-banner">
+                <div class="alerta-icono">🟢</div>
+                <div>
+                    <h3 id="alertaTitulo">Todo en condiciones normales</h3>
+                    <p id="alertaDescripcion">Sin riesgos detectados en este momento.</p>
+                </div>
+            </div>
+
+            <h2>Recomendaciones Generales</h2>
+
+            <div class="recomendaciones-grid">
+                <div class="rec-card">
+                    <h3>🛑 Qué evitar</h3>
+                    <ul>
+                        <li>No cruzar ríos o calles inundadas.</li>
+                        <li>No permanecer cerca de quebradas.</li>
+                        <li>No conducir con poca visibilidad.</li>
+                    </ul>
+                </div>
+
+                <div class="rec-card">
+                    <h3>📦 Qué preparar</h3>
+                    <ul>
+                        <li>Documentos en bolsa hermética.</li>
+                        <li>Linterna + baterías.</li>
+                        <li>Botiquín básico y agua potable.</li>
+                    </ul>
+                </div>
+
+                <div class="rec-card">
+                    <h3>📢 Acciones sugeridas</h3>
+                    <ul>
+                        <li>Monitorear el nivel del agua.</li>
+                        <li>Mantener comunicación familiar.</li>
+                        <li>Seguir indicaciones oficiales.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>Teléfonos de Emergencia</h2>
+
+            <div class="emergencia-grid">
+                <div class="emergencia-card">
+                    <div class="icono-emergencia">🚨</div> 911 – Emergencias nacionales
+                </div>
+                <div class="emergencia-card">
+                    <div class="icono-emergencia">🚒</div> 913 – Bomberos
+                </div>
+                <div class="emergencia-card">
+                    <div class="icono-emergencia">🚑</div> 132 – Cruz Roja
+                </div>
+                <div class="emergencia-card">
+                    <div class="icono-emergencia">👮‍♂️</div> 122 – Policía Nacional Civil
+                </div>
+                <div class="emergencia-card">
+                    <div class="icono-emergencia">🏛️</div> Alcaldía San Miguel – 2260–0000
+                </div>
+                <div class="emergencia-card">
+                    <div class="icono-emergencia">🛟</div> Protección Civil – 2281–0888
+                </div>
+            </div>
+
+            <h2>Albergues Seguros</h2>
+
+            <div class="albergues-grid">
+
+                <div class="albergue-card">
+                    <h3>🏠 Instituto Nacional Isidro Menéndez (INIM)</h3>
+                    <p>4a Calle Poniente, Barrio La Cruz, San Miguel.</p>
+                </div>
+
+                <div class="albergue-card">
+                    <h3>🏠 Polideportivo Don Bosco</h3>
+                    <p>Colonia Jardín, Final Av. José Simeón Cañas, San Miguel.</p>
+                </div>
+
+                <div class="albergue-card">
+                    <h3>🏠 Centro Escolar España</h3>
+                    <p>Av. Roosevelt Norte, contiguo a Hospital San Juan de Dios, San Miguel.</p>
+                </div>
+
+                <div class="albergue-card">
+                    <h3>🏠 Centro Escolar Santa Emilia</h3>
+                    <p>Cantón Santa Emilia, kilómetro 4 carretera a La Unión, San Miguel.</p>
+                </div>
+
+                <div class="albergue-card">
+                    <h3>🏠 Centro Escolar El Niño</h3>
+                    <p>Colonia El Niño, Final 15 Avenida Sur, San Miguel.</p>
+                </div>
+
+                <div class="albergue-card">
+                    <h3>🏠 Colegio José Simeón Cañas</h3>
+                    <p>Boulevard David J. Guzmán, atrás de la Universidad Gerardo Barrios (UGB), San Miguel.</p>
+                </div>
+
+            </div>
+
+
         </section>
 
-        <!-- ACERCA -->
+        <!-- ============================
+             ACERCA DEL SISTEMA
+        ============================= -->
         <section id="acerca" class="section">
-            <h1>Acerca del Sistema</h1>
-            <p>Información general del proyecto.</p>
+
+            <header>
+                <h1>Acerca del Sistema</h1>
+                <p>Monitoreo en tiempo real para reducir riesgos por inundaciones en San Miguel.</p>
+            </header>
+
+            <section class="grid-cards">
+
+                <div class="card">
+                    <div class="card-header">🎯 Objetivo</div>
+                    <p>Brindar alertas tempranas que permitan actuar antes de que ocurra una emergencia.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">⚙️ Cómo funciona</div>
+                    <p>Sensores registran nivel del agua, humedad y temperatura.
+                        Los datos se actualizan en tiempo real y generan alertas.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">🛡️ Importancia</div>
+                    <p>Permite proteger vidas, reducir daños y apoyar la toma de decisiones oficiales.</p>
+                </div>
+
+            </section>
         </section>
 
+        <!-- FOOTER -->
         <footer>
             © HOLCNet 2025 • Sistema de Monitoreo de Lluvias
         </footer>
 
     </main>
 
+    <!-- LIBRERÍAS -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script type="module" src="script.js"></script>
 
-    <!-- Script tema + navegación -->
+    <!-- SISTEMA DE NAVEGACIÓN -->
     <script>
-        const toggle = document.getElementById("modeToggle");
-        toggle.addEventListener("change", () => {
-            document.body.classList.toggle("light-mode");
-        });
-
         const botones = document.querySelectorAll(".sidebar li");
         const secciones = document.querySelectorAll(".section");
 
-        botones.forEach(boton => {
-            boton.addEventListener("click", () => {
-                botones.forEach(b => b.classList.remove("active"));
-                boton.classList.add("active");
+        botones.forEach(b => {
+            b.addEventListener("click", () => {
+                botones.forEach(x => x.classList.remove("active"));
+                b.classList.add("active");
 
-                const target = boton.getAttribute("data-section");
+                const destino = b.getAttribute("data-section");
 
                 secciones.forEach(sec => {
                     sec.classList.remove("active-section");
-                    if (sec.id === target) sec.classList.add("active-section");
+                    if (sec.id === destino) sec.classList.add("active-section");
                 });
             });
         });
     </script>
 
+    <!-- MODO OSCURO PERSISTENTE -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const mode = localStorage.getItem("themeMode");
+
+            if (mode === "dark") {
+                document.body.classList.remove("light-mode");
+                modeToggle.checked = true;
+            }
+        });
+
+        modeToggle.onclick = () => {
+            const dark = !document.body.classList.contains("light-mode");
+
+            if (dark) {
+                document.body.classList.add("light-mode");
+                localStorage.setItem("themeMode", "light");
+            } else {
+                document.body.classList.remove("light-mode");
+                localStorage.setItem("themeMode", "dark");
+            }
+        };
+    </script>
+
 </body>
+
 </html>
